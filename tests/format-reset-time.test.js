@@ -50,10 +50,10 @@ test('hour cycle and seconds options shape the clock', () => {
   assert.equal(formatResetTime(at(HOUR + 5_000), 'absolute', { hourCycle: 'h23', showSeconds: true }, NOW), 'at 13:00:05');
 });
 
-test('formatWindowTime shows the elapsed share of the window, clamped', () => {
+test('formatWindowTime shows the countdown and the elapsed share of the window, clamped', () => {
   const window = 5 * HOUR;
-  assert.equal(formatWindowTime(at(90 * MINUTE), window, 'elapsed', H23, NOW), '70% elapsed');
-  assert.equal(formatWindowTime(at(10 * HOUR), window, 'elapsed', H23, NOW), '0% elapsed');
+  assert.equal(formatWindowTime(at(90 * MINUTE), window, 'elapsed', H23, NOW), '1h 30m, 70% elapsed');
+  assert.equal(formatWindowTime(at(10 * HOUR), window, 'elapsed', H23, NOW), '10h, 0% elapsed');
   assert.equal(formatWindowTime(at(-HOUR), window, 'elapsed', H23, NOW), '100% elapsed');
   assert.equal(formatWindowTime(null, window, 'elapsed', H23, NOW), '');
   assert.equal(formatWindowTime(at(90 * MINUTE), window, 'elapsedAndAbsolute', H23, NOW), '70% elapsed, at 13:30');

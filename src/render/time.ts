@@ -73,7 +73,10 @@ export function formatWindowTime(
   opts: WallClockOptions,
   now: number,
 ): string {
-  if (timeFormat === 'elapsed') return formatElapsed(resetAt, windowMs, now);
+  if (timeFormat === 'elapsed') {
+    const left = formatResetTime(resetAt, 'relative', opts, now);
+    return [left, formatElapsed(resetAt, windowMs, now)].filter(Boolean).join(', ');
+  }
   if (timeFormat === 'elapsedAndAbsolute') {
     const elapsed = formatElapsed(resetAt, windowMs, now);
     const absolute = formatResetTime(resetAt, 'absolute', opts, now);

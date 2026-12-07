@@ -4,6 +4,11 @@ All notable changes to Claude HUD will be documented in this file.
 
 ## [Unreleased]
 
+## [0.22.1] - 2026-12-07
+
+### Changed
+- `display.timeFormat: "elapsed"` now shows the countdown before the elapsed share, e.g. `(46m, 85% elapsed)`.
+
 ## [0.22.0] - 2026-12-06
 
 ### Added
