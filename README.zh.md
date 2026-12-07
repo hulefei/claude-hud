@@ -11,6 +11,28 @@
 
 ## 安装
 
+### 本 fork：一键安装
+
+本 fork 在 `display.timeFormat` 为 `elapsed` 时同时显示倒计时和时间已过百分比，例如 `(46m, 85% elapsed)`。需要 Node.js 22.18 或更高版本、`git` 和 `claude` 命令行。
+
+Linux / macOS / WSL：
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/hulefei/claude-hud/main/scripts/setup.mjs && node setup.mjs
+```
+
+Windows PowerShell：
+
+```powershell
+irm https://raw.githubusercontent.com/hulefei/claude-hud/main/scripts/setup.mjs -OutFile setup.mjs; node setup.mjs
+```
+
+完成后重启 Claude Code。脚本会从 `hulefei/claude-hud` 安装（已装原版则替换），设置状态栏，并写入这些 `display` 配置：`timeFormat=elapsed`、`usagePace=true`、`sevenDayThreshold=0`、`hourCycle=h23`、`showDailyCost=true`。如果状态栏被其他工具占用，脚本会停下，确认覆盖请运行 `node setup.mjs --replace`。再次运行同一命令即可更新。
+
+### 原版安装
+
+下面的命令安装原作者的 `jarrodwatts/claude-hud`，不包含本 fork 的改动。
+
 在 Claude Code 中运行：
 
 ```

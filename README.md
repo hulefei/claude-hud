@@ -11,6 +11,28 @@ A Claude Code plugin that shows what's happening: context usage, rate limits, ac
 
 ## Install
 
+### This fork: one-step setup
+
+This fork shows the countdown next to the elapsed share when `display.timeFormat` is `elapsed`, e.g. `(46m, 85% elapsed)`. It needs Node.js 22.18 or later, `git`, and the `claude` CLI.
+
+Linux / macOS / WSL:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/hulefei/claude-hud/main/scripts/setup.mjs && node setup.mjs
+```
+
+Windows PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/hulefei/claude-hud/main/scripts/setup.mjs -OutFile setup.mjs; node setup.mjs
+```
+
+Then restart Claude Code. The script installs from `hulefei/claude-hud` (replacing the upstream plugin if present), sets up the status line, and writes these `display` settings: `timeFormat=elapsed`, `usagePace=true`, `sevenDayThreshold=0`, `hourCycle=h23`, `showDailyCost=true`. If another tool owns your status line it stops; run `node setup.mjs --replace` to overwrite it. Run the same command again to update.
+
+### Upstream version
+
+The commands below install the original `jarrodwatts/claude-hud`, without this fork's changes.
+
 Inside Claude Code, run:
 
 ```
